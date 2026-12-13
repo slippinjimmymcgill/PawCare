@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 class Species(str, Enum):
     DOG = "dog"
     CAT = "cat"
+    BIRD = "bird"
 
 
 class PetSex(str, Enum):

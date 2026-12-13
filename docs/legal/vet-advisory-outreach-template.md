@@ -25,7 +25,7 @@ This task requires a **real, named, human veterinary professional** who agrees t
 > PawCare is explicitly designed as decision-support and education, never diagnosis or prescription — it helps owners understand how urgent a symptom might be and always directs them to a real veterinarian for anything serious. To make sure that's actually true in practice, not just in intent, I'd like to ask for a small amount of your time as a volunteer veterinary advisor on the project. Specifically:
 >
 > 1. **A review of our rule-based "Safety Layer"** (the list of symptom red-flags that always trigger an emergency recommendation, plus our disclaimers) — about 30–45 minutes, reviewing a written document, no software involved.
-> 2. **Later in the project** (around month 5–6), a short review of a sample of the system's actual outputs for dogs/cats, to flag anything that reads as unsafe, overconfident, or medically off.
+> 2. **Later in the project** (around month 5–6), a short review of a sample of the system's actual outputs for companion dogs, cats, and birds, to flag anything that reads as unsafe, overconfident, or medically off.
 >
 > This is entirely voluntary/informal — not a contract, not paid work — and I'm happy to work around your schedule, over email or in person, whichever is easier. I can share the specific document (a few pages) whenever convenient.
 >

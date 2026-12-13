@@ -195,14 +195,14 @@ export default function PetsPage() {
       {/* Empty State */}
       {!loading && isAuthenticated && pets.length === 0 && !error && (
         <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-slate-50 text-4xl shadow-inner">
-            🐶🐱
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-slate-50 text-3xl shadow-inner">
+            🐶🐱🦜
           </div>
           <h2 className="mt-4 text-xl font-bold tracking-tight text-slate-900">
             No pets registered yet
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
-            Add your dog or cat to get started with health monitoring, immunization schedules, and symptom triage.
+            Add your dog, cat, or bird to get started with health monitoring, immunization schedules, and symptom triage.
           </p>
           <button
             type="button"

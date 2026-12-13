@@ -3,12 +3,14 @@
 **Task:** `P1-AI-002` (symptom dataset collection/augmentation + annotation)
 **Trace:** `docs/design/symptom-dataset-strategy.md` (P1-AI-001) ·
 `docs/design/symptom-dataset-batch1.md` · `docs/task_backlog.md`
-**Generated:** 2026-10-13 · **Status:** complete; held-out set frozen, expert review pending
+**Generated:** 2026-12-10 (bird-expanded; original batch 2026-10-13) · **Status:** complete; held-out set frozen, expert review pending
 
-Batch 1 of the symptom dataset for the triage/assessment pipeline. It is built
-from (a) knowledge-base-derived seed relationships and (b) rule-based synthetic
-augmentation of owner-style text, annotated with the P1-AI-001 guideline. No
-public dataset is folded in (see the licensing audit).
+Batch 1 of the symptom dataset for the triage/assessment pipeline. It covers
+companion dogs, cats, and birds and is built from (a) knowledge-base-derived
+seed relationships and (b) rule-based synthetic augmentation of owner-style
+text, annotated with the P1-AI-001 guideline. No public dataset is folded in
+(see the licensing audit). Bird seed relationships are marked
+`clinical_heuristic` because no bird-specific cleared KB sources exist yet.
 
 ## Layout
 
@@ -45,12 +47,13 @@ Each example:
 
 ## Licensing
 
-Every knowledge-base seed cites a cleared batch-1 KB source
-(`data/knowledge_base/batch1/manifest.json`). Public-dataset candidates were
-audited against the same licensing gate as `P1-RAG-001`; results are in the
-manifest and `docs/legal/symptom-dataset-licensing-audit.md`. The one
-license-clear candidate (MIT) was deferred for label-schema mismatch, not
-refused for licensing.
+Dog/cat knowledge-base seeds cite a cleared batch-1 KB source
+(`data/knowledge_base/batch1/manifest.json`); bird seeds use
+`provenance.grounding: "clinical_heuristic"` because the batch-1 KB has no
+bird-specific sources. Public-dataset candidates were audited against the same
+licensing gate as `P1-RAG-001`; results are in the manifest and
+`docs/legal/symptom-dataset-licensing-audit.md`. The one license-clear candidate
+(MIT) was deferred for label-schema mismatch, not refused for licensing.
 
 ## Provenance & honesty
 
@@ -73,7 +76,7 @@ The seed is fixed, so a re-run is byte-identical except for `manifest.json`'s
 
 ## Next
 
-`P1-AI-003` (NLP symptom-extraction pipeline) trains/evaluates against
-`examples.jsonl`; `P1-AI-004` (symptom→condition classifier) uses
-`concern_tags`; `P1-AI-005` (urgency triage) uses `urgency`. `P2-AI-001`
-iterates on the held-out set once it has been expert-validated.
+`P1-AI-003` extraction, `P1-AI-004` condition classification, and `P1-AI-005`
+triage are implemented against these artifacts. `P2-AI-001` iterates on the
+held-out set once it has been expert-validated. Bird-specific KB sourcing is
+still needed before avian outputs can be described as KB-grounded.

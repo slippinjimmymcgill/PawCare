@@ -18,10 +18,11 @@ class UserRole(str, enum.Enum):
 class Species(str, enum.Enum):
     DOG = "dog"
     CAT = "cat"
-    # Intentionally not extended beyond dog/cat — see specs.md §3.1 and §9.
-    # Do not add values here without a scope decision (specs.md §3, plan.md
-    # §11 item 7); the app layer should reject anything else at the API
-    # boundary, not rely on this enum being incomplete as the only guard.
+    BIRD = "bird"
+    # Companion birds were added by the 2026-12-11 scope decision (specs.md
+    # §3.1/§9, plan.md §11 item 7). Livestock and exotic wildlife remain
+    # excluded; do not add further values without a new scope decision. The
+    # app layer should still reject unknown species at the API boundary.
 
 
 class Sex(str, enum.Enum):

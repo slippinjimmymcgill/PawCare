@@ -3,6 +3,11 @@
 **Status:** Draft complete — this is the specification for the later dataset collection and annotation batch (`P1-AI-002`).
 **Trace:** `requirements.md` §7, `plan.md` §3, `design/safety/safety-rules-v1.md`
 
+**Scope amendment (2026-12-11):** the dataset now covers companion dogs, cats,
+and birds. Livestock and exotic wildlife remain out of scope. No bird-specific
+cleared knowledge-base sources exist yet, so avian seed relationships are marked
+`clinical_heuristic` and must not be described as KB-grounded evidence.
+
 ## 1. Objective
 
 PawCare needs a symptom dataset that supports the triage and assessment pipeline without relying on vague or unlabeled public text. This dataset must be usable for:
@@ -66,7 +71,7 @@ Each relevant span is annotated with:
 - `symptom_label` (canonical concept)
 - `severity` (mild / moderate / severe / unknown)
 - `duration` (hours / days / weeks / unknown)
-- `body_system` (GI, respiratory, urinary, neurologic, dermal, musculoskeletal, general)
+- `body_system` (GI, respiratory, urinary, reproductive, neurologic, dermal, musculoskeletal, ophthalmic, hematologic, cardiovascular, toxicology, trauma, environmental, general)
 - `behavior_modifier` (e.g. lethargic, restless, hiding, panting)
 - `owner_style` (normal text / synthetic / paraphrased / normalized)
 

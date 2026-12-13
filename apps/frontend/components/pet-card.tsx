@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Pet } from "@/lib/types";
-import { formatPetAge, formatPetWeight } from "@/lib/pet-utils";
+import { formatPetAge, formatPetWeight, getSpeciesDisplay } from "@/lib/pet-utils";
 
 interface PetCardProps {
   pet: Pet;
@@ -11,7 +11,7 @@ interface PetCardProps {
 }
 
 export function PetCard({ pet, onEditClick, onArchiveClick }: PetCardProps) {
-  const isDog = pet.species === "dog";
+  const speciesDisplay = getSpeciesDisplay(pet.species);
 
   return (
     <div className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/30 hover:shadow-xl hover:shadow-cyan-900/5">
@@ -20,13 +20,9 @@ export function PetCard({ pet, onEditClick, onArchiveClick }: PetCardProps) {
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl shadow-inner ${
-                isDog
-                  ? "bg-gradient-to-br from-cyan-50 to-teal-100/70 text-cyan-800"
-                  : "bg-gradient-to-br from-amber-50 to-orange-100/70 text-amber-800"
-              }`}
+              className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl shadow-inner ${speciesDisplay.iconClass}`}
             >
-              {isDog ? "🐕" : "🐈"}
+              {speciesDisplay.emoji}
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -34,11 +30,7 @@ export function PetCard({ pet, onEditClick, onArchiveClick }: PetCardProps) {
                   {pet.name}
                 </h3>
                 <span
-                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${
-                    isDog
-                      ? "bg-cyan-50 text-cyan-700 ring-1 ring-cyan-700/10"
-                      : "bg-amber-50 text-amber-700 ring-1 ring-amber-700/10"
-                  }`}
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${speciesDisplay.badgeClass}`}
                 >
                   {pet.species}
                 </span>

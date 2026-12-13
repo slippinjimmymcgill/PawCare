@@ -126,11 +126,11 @@ export function PetFormModal({
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                 Species <span className="text-rose-500">*</span>
               </label>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
                 <button
                   type="button"
                   onClick={() => setSpecies("dog")}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-medium transition sm:text-sm ${
                     species === "dog"
                       ? "border-cyan-600 bg-cyan-50/80 text-cyan-800 font-semibold ring-1 ring-cyan-600"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -141,13 +141,24 @@ export function PetFormModal({
                 <button
                   type="button"
                   onClick={() => setSpecies("cat")}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-medium transition sm:text-sm ${
                     species === "cat"
                       ? "border-amber-600 bg-amber-50/80 text-amber-800 font-semibold ring-1 ring-amber-600"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                   }`}
                 >
                   <span>🐈</span> Cat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSpecies("bird")}
+                  className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-xs font-medium transition sm:text-sm ${
+                    species === "bird"
+                      ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 font-semibold ring-1 ring-emerald-600"
+                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  }`}
+                >
+                  <span>🦜</span> Bird
                 </button>
               </div>
             </div>

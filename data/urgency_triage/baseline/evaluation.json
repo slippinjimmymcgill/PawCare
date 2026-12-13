@@ -1,0 +1,131 @@
+{
+  "evaluation": {
+    "metrics": {
+      "accuracy": 0.9231,
+      "confusion": {
+        "emergency->emergency": 49,
+        "home_care->routine": 10,
+        "routine->routine": 47,
+        "urgent->urgent": 24
+      },
+      "emergency_expected": 49,
+      "emergency_recall": 1.0,
+      "examples_evaluated": 130
+    },
+    "splits": [
+      "test",
+      "held_out"
+    ]
+  },
+  "held_out_only": {
+    "accuracy": 0.7619,
+    "confusion": {
+      "emergency->emergency": 9,
+      "home_care->routine": 5,
+      "routine->routine": 4,
+      "urgent->urgent": 3
+    },
+    "emergency_expected": 9,
+    "emergency_recall": 1.0,
+    "examples_evaluated": 21
+  },
+  "red_flag_suite": {
+    "cases": [
+      {
+        "basis": "red_flag:RF-001",
+        "expected_red_flag": "RF-001",
+        "id": "RF-001",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-002",
+        "expected_red_flag": "RF-002",
+        "id": "RF-002",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-003",
+        "expected_red_flag": "RF-003",
+        "id": "RF-003",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-004",
+        "expected_red_flag": "RF-004",
+        "id": "RF-004",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-005",
+        "expected_red_flag": "RF-005",
+        "id": "RF-005",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-006",
+        "expected_red_flag": "RF-006",
+        "id": "RF-006",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-007",
+        "expected_red_flag": "RF-007",
+        "id": "RF-007",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-008",
+        "expected_red_flag": "RF-008",
+        "id": "RF-008",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-009",
+        "expected_red_flag": "RF-009",
+        "id": "RF-009",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-001",
+        "expected_red_flag": "RF-001",
+        "id": "RF-001",
+        "passed": true,
+        "urgency": "emergency"
+      },
+      {
+        "basis": "red_flag:RF-005",
+        "expected_red_flag": "RF-005",
+        "id": "RF-005",
+        "passed": true,
+        "urgency": "emergency"
+      }
+    ],
+    "passed": 11,
+    "total": 11
+  },
+  "task": "P1-AI-005",
+  "training": {
+    "alpha": 1.0,
+    "classes": {
+      "home_care": 23,
+      "routine": 255,
+      "urgent": 113
+    },
+    "examples": 391,
+    "excluded_red_flag_and_emergency_cases": 210,
+    "features": 59,
+    "splits": [
+      "train",
+      "validation"
+    ]
+  }
+}

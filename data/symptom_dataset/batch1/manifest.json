@@ -1,13 +1,19 @@
 {
   "task": "P1-AI-002",
   "artifact_schema_version": 1,
-  "generated_at": "2026-10-13T08:02:03.557372+00:00",
+  "generated_at": "2026-12-10T19:17:03.402165+00:00",
   "generation": {
     "seed": 20261013,
     "strategy": "knowledge_base_seeds + rule_based_synthetic_augmentation"
   },
   "taxonomy": {
-    "symptom_concepts": 37,
+    "symptom_concepts": 50,
+    "condition_concepts": 40,
+    "species": [
+      "dog",
+      "cat",
+      "bird"
+    ],
     "urgency_levels": [
       "emergency",
       "urgent",
@@ -18,6 +24,7 @@
       "gastrointestinal",
       "respiratory",
       "urinary",
+      "reproductive",
       "neurologic",
       "dermal",
       "musculoskeletal",
@@ -36,50 +43,51 @@
     "test": 0.15
   },
   "stats": {
-    "example_count": 476,
-    "span_count": 1155,
+    "example_count": 731,
+    "span_count": 1726,
     "by_split": {
-      "held_out": 16,
-      "test": 85,
-      "train": 311,
-      "validation": 64
+      "held_out": 21,
+      "test": 109,
+      "train": 493,
+      "validation": 108
     },
     "by_urgency": {
-      "emergency": 188,
-      "home_care": 24,
-      "routine": 190,
-      "urgent": 74
+      "emergency": 259,
+      "home_care": 33,
+      "routine": 302,
+      "urgent": 137
     },
     "by_species": {
+      "bird": 255,
       "cat": 237,
       "dog": 239
     },
     "red_flag_coverage": {
-      "RF-001": 21,
-      "RF-002": 21,
-      "RF-003": 21,
-      "RF-004": 20,
-      "RF-005": 21,
+      "RF-001": 32,
+      "RF-002": 31,
+      "RF-003": 31,
+      "RF-004": 30,
+      "RF-005": 31,
       "RF-006": 21,
       "RF-007": 21,
-      "RF-008": 21,
-      "RF-009": 21
+      "RF-008": 31,
+      "RF-009": 31
     },
     "top_concerns": {
-      "gastroenteritis": 365,
-      "insufficient_information": 361,
-      "dental_disease": 356,
-      "fracture": 32,
+      "insufficient_information": 527,
+      "gastroenteritis": 359,
+      "dental_disease": 347,
+      "avian_gastrointestinal_disease": 197,
+      "avian_nutritional_deficiency": 196,
+      "fracture": 47,
+      "skin_infection": 46,
+      "avian_respiratory_disease": 41,
       "pancreatitis": 32,
-      "skin_infection": 31,
-      "respiratory_distress": 21,
-      "seizure_disorder": 21,
-      "chocolate_toxicity": 21,
-      "rodenticide_toxicity": 21
+      "chocolate_toxicity": 31
     },
     "source_mix": {
-      "handbook_heldout": 16,
-      "synthetic_augmented": 460
+      "handbook_heldout": 21,
+      "synthetic_augmented": 710
     }
   },
   "public_dataset_audit": [

@@ -4,7 +4,11 @@ import json
 
 import pytest
 
-from app.services.symptom_dataset.annotator import annotate_spans, derive_urgency, parse_duration
+from app.services.symptom_dataset.annotator import (
+    annotate_spans,
+    derive_urgency,
+    parse_duration,
+)
 from app.services.symptom_dataset.generator import generate_examples
 from app.services.symptom_dataset.pipeline import (
     DatasetError,
@@ -30,7 +34,6 @@ from app.services.symptom_dataset.taxonomy import (
     Span,
 )
 
-
 # ── Taxonomy ─────────────────────────────────────────────────────────────────
 
 
@@ -47,6 +50,13 @@ def test_taxonomy_ids_and_vocabularies_are_consistent():
 
 def test_red_flags_match_safety_rules_ids():
     assert set(RED_FLAG_BY_ID) == {f"RF-00{i}" for i in range(1, 10)}
+
+
+def test_bird_species_has_dedicated_symptom_and_condition_concepts():
+    assert "bird" in SPECIES
+    assert SYMPTOM_BY_ID["feather_loss"].species == ("bird",)
+    assert SYMPTOM_BY_ID["egg_binding_signs"].species == ("bird",)
+    assert CONDITION_BY_ID["avian_respiratory_disease"].species == ("bird",)
 
 
 # ── Seeds ────────────────────────────────────────────────────────────────────
@@ -89,6 +99,17 @@ def test_annotate_prefers_longest_overlapping_surface():
     labels = [span.symptom_label for span in spans]
     assert "bloody_diarrhea" in labels
     assert "diarrhea" not in labels
+
+
+def test_annotate_bird_specific_symptoms():
+    spans = annotate_spans("My parrot has tail bobbing and is fluffed up.", "bird")
+    labels = {span.symptom_label for span in spans}
+    assert {"tail_bobbing", "fluffed_feathers"} <= labels
+
+
+def test_bird_red_flag_precedence_forces_emergency():
+    spans = annotate_spans("My parrot is struggling to breathe.", "bird")
+    assert derive_urgency(spans) == ("emergency", "red_flag:RF-001")
 
 
 def test_red_flag_precedence_forces_emergency():
@@ -152,6 +173,7 @@ def test_build_dataset_covers_all_urgency_levels_and_splits():
     by_split = {e.split for e in examples}
     assert {"train", "validation", "test", "held_out"} <= by_split
     assert any(e.provenance["source"] == "handbook_heldout" for e in examples)
+    assert any(e.species == "bird" for e in examples)
 
 
 def test_validate_rejects_bad_span_offsets():

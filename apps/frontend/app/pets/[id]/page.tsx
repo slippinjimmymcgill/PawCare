@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiDelete, apiGet, apiPut, getStoredToken } from "@/lib/api";
 import type { Pet, PetCreatePayload } from "@/lib/types";
-import { formatPetAge, formatPetWeight } from "@/lib/pet-utils";
+import { formatPetAge, formatPetWeight, getSpeciesDisplay } from "@/lib/pet-utils";
 import { PetFormModal } from "@/components/pet-form-modal";
 import { ArchivePetModal } from "@/components/archive-pet-modal";
 
@@ -127,7 +127,7 @@ function PetDetailContent({ params }: PageProps) {
     );
   }
 
-  const isDog = pet.species === "dog";
+  const speciesDisplay = getSpeciesDisplay(pet.species);
 
   return (
     <div className="space-y-8">
@@ -152,13 +152,9 @@ function PetDetailContent({ params }: PageProps) {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-5">
             <div
-              className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl text-4xl shadow-inner ${
-                isDog
-                  ? "bg-gradient-to-br from-cyan-100 to-teal-100 text-cyan-800 ring-4 ring-cyan-50"
-                  : "bg-gradient-to-br from-amber-100 to-orange-100 text-amber-800 ring-4 ring-amber-50"
-              }`}
+              className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl text-4xl shadow-inner ${speciesDisplay.iconClass}`}
             >
-              {isDog ? "🐕" : "🐈"}
+              {speciesDisplay.emoji}
             </div>
             <div>
               <div className="flex items-center gap-2.5">
@@ -166,11 +162,7 @@ function PetDetailContent({ params }: PageProps) {
                   {pet.name}
                 </h1>
                 <span
-                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${
-                    isDog
-                      ? "bg-cyan-100 text-cyan-800 ring-1 ring-cyan-800/10"
-                      : "bg-amber-100 text-amber-800 ring-1 ring-amber-800/10"
-                  }`}
+                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${speciesDisplay.badgeClass}`}
                 >
                   {pet.species}
                 </span>

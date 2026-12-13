@@ -1,0 +1,141 @@
+{
+  "task": "P1-AI-004",
+  "training": {
+    "splits": [
+      "train",
+      "validation"
+    ],
+    "examples": 601,
+    "alpha": 1.0,
+    "vocabulary_size": 62
+  },
+  "evaluation_splits": [
+    "test",
+    "held_out"
+  ],
+  "metrics": {
+    "examples_evaluated": 130,
+    "top_k": 3,
+    "top_k_accuracy": 0.9231,
+    "top1_accuracy": 0.8077,
+    "exact_set_match": 0.2,
+    "micro_precision": 0.7103,
+    "micro_recall": 0.6873,
+    "micro_f1": 0.6986,
+    "mean_top1_confidence": 0.39728,
+    "mismatches": [
+      {
+        "example_id": "266a7068-1823-5d10-a307-5738f243be4e",
+        "expected": [
+          "respiratory_distress"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "92f00e49-66a0-5166-a93b-43dcfbd48de1",
+        "expected": [
+          "avian_seizure_disorder"
+        ],
+        "predicted": [
+          "avian_gastrointestinal_disease",
+          "avian_nutritional_deficiency",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "f1c4ef22-3fec-5e9d-b23b-904ca947f666",
+        "expected": [
+          "flea_allergy_dermatitis"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "79a762d0-120d-5d28-be0a-a728407da7a3",
+        "expected": [
+          "gastric_dilatation_volvulus"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "16f0271b-3134-51ad-ae39-067448944483",
+        "expected": [
+          "respiratory_distress"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "ba3cdbc0-1fd7-5730-bc61-496dab9229f8",
+        "expected": [
+          "kennel_cough"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "89384fee-7185-5151-9681-2e0c7206bee9",
+        "expected": [
+          "feline_upper_respiratory"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "d11ea8b9-dfec-592e-a741-32b0ea03a32a",
+        "expected": [
+          "fracture",
+          "osteoarthritis"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "e956dc30-fadf-5a31-92bd-32c250891f9a",
+        "expected": [
+          "flea_allergy_dermatitis",
+          "skin_infection"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      },
+      {
+        "example_id": "173955db-976d-528c-82f2-080a7fc4b1e7",
+        "expected": [
+          "conjunctivitis"
+        ],
+        "predicted": [
+          "dental_disease",
+          "gastroenteritis",
+          "insufficient_information"
+        ]
+      }
+    ]
+  }
+}

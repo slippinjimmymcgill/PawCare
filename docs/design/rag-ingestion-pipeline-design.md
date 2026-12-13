@@ -36,7 +36,7 @@ Each source document is ingested as a `KnowledgeDocument` with the following fie
 - `license_url` (if available)
 - `published_at` (date or null)
 - `retrieved_at`
-- `species_applicability` (dog, cat, both, unspecified)
+- `species_applicability` (dog, cat, bird, multiple, unspecified) — batch 1 has no bird-specific documents yet, but the field must accept avian rows when sourced
 - `body_system_tags` (e.g. GI, respiratory, urinary, dermatologic)
 - `content_type` (journal_article, guide, public_health_resource, vet_school_page)
 - `status` (`active`, `archived`, `excluded`)
@@ -122,7 +122,7 @@ Recommended schema:
   "section_heading": "Vomiting in dogs",
   "chunk_index": 3,
   "token_count": 286,
-  "species": ["dog"],
+  "species": ["dog", "cat", "bird"],
   "body_system": "gastrointestinal",
   "symptom_tags": ["vomiting", "dehydration"],
   "condition_tags": ["gastroenteritis", "obstruction"],

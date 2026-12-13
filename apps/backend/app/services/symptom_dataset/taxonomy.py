@@ -26,14 +26,15 @@ URGENCY_LEVELS = ("emergency", "urgent", "routine", "home_care")
 SEVERITIES = ("mild", "moderate", "severe", "unknown")
 DURATION_UNITS = ("hours", "days", "weeks", "unknown")
 OWNER_STYLES = ("synthetic", "paraphrased", "normalized")
-SPECIES = ("dog", "cat")
+SPECIES = ("dog", "cat", "bird")
 
 # The guideline's seven systems, plus the additional systems the red-flag rules
-# need (toxicology/trauma/environmental) and two common clinical ones.
+# need (toxicology/trauma/environmental) and the common clinical ones birds add.
 BODY_SYSTEMS = (
     "gastrointestinal",
     "respiratory",
     "urinary",
+    "reproductive",
     "neurologic",
     "dermal",
     "musculoskeletal",
@@ -171,31 +172,46 @@ class ConditionConcept:
 
 CONDITION_CONCEPTS: tuple[ConditionConcept, ...] = (
     ConditionConcept("xylitol_toxicity", "Xylitol toxicity", "toxicology", ("dog",)),
-    ConditionConcept("chocolate_toxicity", "Chocolate toxicity", "toxicology", ("dog", "cat")),
+    ConditionConcept("chocolate_toxicity", "Chocolate toxicity", "toxicology", ("dog", "cat", "bird")),
     ConditionConcept("grape_toxicity", "Grape/raisin toxicity", "toxicology", ("dog",)),
-    ConditionConcept("rodenticide_toxicity", "Rodenticide poisoning", "toxicology", ("dog", "cat")),
+    ConditionConcept("rodenticide_toxicity", "Rodenticide poisoning", "toxicology", ("dog", "cat", "bird")),
     ConditionConcept("lily_toxicity", "Lily toxicity", "toxicology", ("cat",)),
-    ConditionConcept("antifreeze_toxicity", "Antifreeze (ethylene glycol) poisoning", "toxicology", ("dog", "cat")),
+    ConditionConcept("antifreeze_toxicity", "Antifreeze (ethylene glycol) poisoning", "toxicology", ("dog", "cat", "bird")),
     ConditionConcept("gastric_dilatation_volvulus", "GDV / bloat", "gastrointestinal", ("dog",)),
     ConditionConcept("urethral_obstruction", "Urethral obstruction", "urinary", ("cat", "dog")),
     ConditionConcept("urinary_tract_infection", "Urinary tract infection", "urinary", ("dog", "cat")),
-    ConditionConcept("heatstroke", "Heatstroke", "environmental", ("dog", "cat")),
+    ConditionConcept("heatstroke", "Heatstroke", "environmental", ("dog", "cat", "bird")),
     ConditionConcept("seizure_disorder", "Seizure disorder", "neurologic", ("dog", "cat")),
     ConditionConcept("respiratory_distress", "Respiratory distress", "respiratory", ("dog", "cat")),
-    ConditionConcept("internal_injury", "Internal injury / trauma", "trauma", ("dog", "cat")),
+    ConditionConcept("internal_injury", "Internal injury / trauma", "trauma", ("dog", "cat", "bird")),
     ConditionConcept("gastroenteritis", "Gastroenteritis", "gastrointestinal", ("dog", "cat")),
     ConditionConcept("pancreatitis", "Pancreatitis", "gastrointestinal", ("dog", "cat")),
-    ConditionConcept("foreign_body_ingestion", "Foreign body ingestion", "gastrointestinal", ("dog", "cat")),
-    ConditionConcept("osteoarthritis", "Osteoarthritis", "musculoskeletal", ("dog", "cat")),
-    ConditionConcept("fracture", "Fracture", "musculoskeletal", ("dog", "cat")),
+    ConditionConcept("foreign_body_ingestion", "Foreign body ingestion", "gastrointestinal", ("dog", "cat", "bird")),
+    ConditionConcept("osteoarthritis", "Osteoarthritis", "musculoskeletal", ("dog", "cat", "bird")),
+    ConditionConcept("fracture", "Fracture", "musculoskeletal", ("dog", "cat", "bird")),
     ConditionConcept("flea_allergy_dermatitis", "Flea allergy dermatitis", "dermal", ("dog", "cat")),
-    ConditionConcept("skin_infection", "Skin infection", "dermal", ("dog", "cat")),
+    ConditionConcept("skin_infection", "Skin infection", "dermal", ("dog", "cat", "bird")),
     ConditionConcept("conjunctivitis", "Conjunctivitis", "ophthalmic", ("dog", "cat")),
     ConditionConcept("kennel_cough", "Kennel cough / infectious tracheobronchitis", "respiratory", ("dog",)),
     ConditionConcept("feline_upper_respiratory", "Feline upper respiratory infection", "respiratory", ("cat",)),
     ConditionConcept("dental_disease", "Dental disease", "gastrointestinal", ("dog", "cat")),
     ConditionConcept("ear_infection", "Ear infection / otitis", "general", ("dog", "cat")),
-    ConditionConcept("insufficient_information", "Insufficient information", "general", ("dog", "cat")),
+    ConditionConcept("insufficient_information", "Insufficient information", "general", ("dog", "cat", "bird")),
+    # Companion-bird conditions (scope amendment, 2026-12-11).
+    ConditionConcept("avian_respiratory_disease", "Avian respiratory disease", "respiratory", ("bird",)),
+    ConditionConcept("avian_gastrointestinal_disease", "Avian gastrointestinal disease", "gastrointestinal", ("bird",)),
+    ConditionConcept("crop_stasis", "Crop stasis / crop impaction", "gastrointestinal", ("bird",)),
+    ConditionConcept("egg_binding", "Egg binding / dystocia", "reproductive", ("bird",)),
+    ConditionConcept("psittacine_beak_and_feather_disease", "Psittacine beak and feather disease", "dermal", ("bird",)),
+    ConditionConcept("avian_nutritional_deficiency", "Avian nutritional deficiency", "general", ("bird",)),
+    ConditionConcept("avian_toxin_exposure", "Avian toxin exposure", "toxicology", ("bird",)),
+    ConditionConcept("avian_trauma", "Avian trauma / injury", "trauma", ("bird",)),
+    ConditionConcept("avian_seizure_disorder", "Avian seizure disorder", "neurologic", ("bird",)),
+    ConditionConcept("avian_eye_infection", "Avian eye infection", "ophthalmic", ("bird",)),
+    ConditionConcept("avian_lameness", "Avian lameness / leg injury", "musculoskeletal", ("bird",)),
+    ConditionConcept("avian_infectious_disease", "Avian infectious disease", "general", ("bird",)),
+    ConditionConcept("avian_skin_condition", "Avian skin / feather condition", "dermal", ("bird",)),
+    ConditionConcept("avian_behavioral_stress", "Avian behavioural stress", "general", ("bird",)),
 )
 
 CONDITION_BY_ID: dict[str, ConditionConcept] = {c.id: c for c in CONDITION_CONCEPTS}
@@ -226,30 +242,35 @@ SYMPTOM_CONCEPTS: tuple[SymptomConcept, ...] = (
         "difficulty_breathing", "difficulty breathing", "respiratory",
         ("difficulty breathing", "having trouble breathing", "struggling to breathe",
          "breathing hard", "labored breathing", "gasping for air", "open-mouth breathing"),
-        ("dog", "cat"), ("respiratory_distress",), red_flag_id="RF-001", severity_default="severe",
+        ("dog", "cat", "bird"), ("respiratory_distress", "avian_respiratory_disease"),
+        red_flag_id="RF-001", severity_default="severe",
     ),
     SymptomConcept(
         "collapse", "collapse", "neurologic",
         ("collapsed", "collapsed and won't wake up", "passed out", "unresponsive", "fainted"),
-        ("dog", "cat"), ("insufficient_information",), red_flag_id="RF-002", severity_default="severe",
+        ("dog", "cat", "bird"), ("insufficient_information",), red_flag_id="RF-002",
+        severity_default="severe",
     ),
     SymptomConcept(
         "seizure", "seizure", "neurologic",
         ("seizure", "seizing", "had a seizure", "convulsing", "fitting", "shaking uncontrollably"),
-        ("dog", "cat"), ("seizure_disorder",), red_flag_id="RF-003", severity_default="severe",
+        ("dog", "cat", "bird"), ("seizure_disorder", "avian_seizure_disorder"),
+        red_flag_id="RF-003", severity_default="severe",
     ),
     SymptomConcept(
         "uncontrolled_bleeding", "uncontrolled bleeding", "hematologic",
         ("won't stop bleeding", "heavy bleeding", "bleeding a lot", "blood everywhere"),
-        ("dog", "cat"), ("insufficient_information",), red_flag_id="RF-004", severity_default="severe",
+        ("dog", "cat", "bird"), ("insufficient_information", "avian_trauma"),
+        red_flag_id="RF-004", severity_default="severe",
     ),
     SymptomConcept(
         "toxin_ingestion", "toxin ingestion", "toxicology",
         ("ate chocolate", "ate a bar of chocolate", "ate a whole bar of chocolate",
          "ate some chocolate", "ate xylitol", "ate grapes", "ate raisins",
          "got into rat poison", "ate a lily", "ate human medication", "drank antifreeze"),
-        ("dog", "cat"), ("chocolate_toxicity", "xylitol_toxicity", "grape_toxicity",
-                          "rodenticide_toxicity", "lily_toxicity", "antifreeze_toxicity"),
+        ("dog", "cat", "bird"), ("chocolate_toxicity", "xylitol_toxicity", "grape_toxicity",
+                                  "rodenticide_toxicity", "lily_toxicity", "antifreeze_toxicity",
+                                  "avian_toxin_exposure"),
         red_flag_id="RF-005", severity_default="severe",
     ),
     SymptomConcept(
@@ -267,44 +288,51 @@ SYMPTOM_CONCEPTS: tuple[SymptomConcept, ...] = (
     SymptomConcept(
         "severe_trauma", "severe trauma", "trauma",
         ("hit by a car", "fell from a height", "deep wound", "puncture wound", "got hit by a bike"),
-        ("dog", "cat"), ("internal_injury", "fracture"), red_flag_id="RF-008", severity_default="severe",
+        ("dog", "cat", "bird"), ("internal_injury", "fracture", "avian_trauma"),
+        red_flag_id="RF-008", severity_default="severe",
     ),
     SymptomConcept(
         "heatstroke_signs", "heatstroke signs", "environmental",
         ("heavy panting and won't stop", "collapsed in the heat", "bright red gums",
          "left in a hot car", "panting nonstop in the heat"),
-        ("dog", "cat"), ("heatstroke",), red_flag_id="RF-009", severity_default="severe",
+        ("dog", "cat", "bird"), ("heatstroke",), red_flag_id="RF-009", severity_default="severe",
     ),
     # ── Gastrointestinal ──
     SymptomConcept(
         "vomiting", "vomiting", "gastrointestinal",
-        ("vomiting", "throwing up", "been sick", "vomited"), ("dog", "cat"),
-        ("gastroenteritis", "foreign_body_ingestion", "pancreatitis"), severity_default="moderate",
+        ("vomiting", "throwing up", "been sick", "vomited"), ("dog", "cat", "bird"),
+        ("gastroenteritis", "foreign_body_ingestion", "pancreatitis",
+         "avian_gastrointestinal_disease"), severity_default="moderate",
     ),
     SymptomConcept(
         "diarrhea", "diarrhea", "gastrointestinal",
-        ("diarrhea", "loose stool", "watery poop", "runny stool"), ("dog", "cat"),
-        ("gastroenteritis",), severity_default="moderate",
+        ("diarrhea", "loose stool", "watery poop", "runny stool"), ("dog", "cat", "bird"),
+        ("gastroenteritis", "avian_gastrointestinal_disease"), severity_default="moderate",
     ),
     SymptomConcept(
         "bloody_diarrhea", "bloody diarrhea", "gastrointestinal",
-        ("bloody diarrhea", "blood in the stool", "bloody stool"), ("dog", "cat"),
-        ("gastroenteritis",), severity_default="severe",
+        ("bloody diarrhea", "blood in the stool", "bloody stool"), ("dog", "cat", "bird"),
+        ("gastroenteritis", "avian_gastrointestinal_disease"), severity_default="severe",
     ),
     SymptomConcept(
         "not_eating", "appetite loss", "gastrointestinal",
-        ("not eating", "won't eat", "refusing food", "eating less", "lost appetite"), ("dog", "cat"),
-        ("gastroenteritis", "dental_disease"), severity_default="moderate",
+        ("not eating", "won't eat", "refusing food", "eating less", "lost appetite"),
+        ("dog", "cat", "bird"),
+        ("gastroenteritis", "dental_disease", "avian_gastrointestinal_disease",
+         "avian_nutritional_deficiency"), severity_default="moderate",
     ),
     SymptomConcept(
         "abdominal_pain", "abdominal pain", "gastrointestinal",
         ("painful belly", "abdominal pain", "tender stomach", "yelping when touched on the belly"),
-        ("dog", "cat"), ("pancreatitis", "gastroenteritis"), severity_default="moderate",
+        ("dog", "cat", "bird"),
+        ("pancreatitis", "gastroenteritis", "avian_gastrointestinal_disease", "egg_binding"),
+        severity_default="moderate",
     ),
     SymptomConcept(
         "weight_loss", "weight loss", "gastrointestinal",
-        ("losing weight", "weight loss", "getting thin"), ("dog", "cat"),
-        ("dental_disease", "pancreatitis"), severity_default="moderate",
+        ("losing weight", "weight loss", "getting thin"), ("dog", "cat", "bird"),
+        ("dental_disease", "pancreatitis", "avian_nutritional_deficiency",
+         "avian_infectious_disease"), severity_default="moderate",
     ),
     # ── Respiratory ──
     SymptomConcept(
@@ -314,13 +342,14 @@ SYMPTOM_CONCEPTS: tuple[SymptomConcept, ...] = (
     ),
     SymptomConcept(
         "sneezing", "sneezing", "respiratory",
-        ("sneezing", "sneezing a lot", "sneezing fits"), ("dog", "cat"),
-        ("feline_upper_respiratory",), severity_default="mild",
+        ("sneezing", "sneezing a lot", "sneezing fits"), ("dog", "cat", "bird"),
+        ("feline_upper_respiratory", "avian_respiratory_disease"), severity_default="mild",
     ),
     SymptomConcept(
         "nasal_discharge", "nasal discharge", "respiratory",
-        ("runny nose", "nasal discharge", "green snot", "discharge from the nose"), ("dog", "cat"),
-        ("feline_upper_respiratory",), severity_default="mild",
+        ("runny nose", "nasal discharge", "green snot", "discharge from the nose"),
+        ("dog", "cat", "bird"),
+        ("feline_upper_respiratory", "avian_respiratory_disease"), severity_default="mild",
     ),
     # ── Urinary ──
     SymptomConcept(
@@ -336,24 +365,27 @@ SYMPTOM_CONCEPTS: tuple[SymptomConcept, ...] = (
     # ── Neurologic ──
     SymptomConcept(
         "lethargy", "lethargy", "general",
-        ("lethargic", "very tired", "low energy", "not himself", "seems weak"), ("dog", "cat"),
-        ("insufficient_information",), severity_default="moderate",
+        ("lethargic", "very tired", "low energy", "not himself", "seems weak"),
+        ("dog", "cat", "bird"), ("insufficient_information",), severity_default="moderate",
     ),
     SymptomConcept(
         "head_tilt", "head tilt", "neurologic",
-        ("head tilt", "tilted head", "holding his head to one side"), ("dog", "cat"),
-        ("insufficient_information",), severity_default="moderate",
+        ("head tilt", "tilted head", "holding his head to one side"), ("dog", "cat", "bird"),
+        ("insufficient_information", "avian_seizure_disorder", "avian_nutritional_deficiency"),
+        severity_default="moderate",
     ),
     SymptomConcept(
         "disorientation", "disorientation", "neurologic",
-        ("disoriented", "seems confused", "wandering in circles", "unsteady"), ("dog", "cat"),
-        ("insufficient_information",), severity_default="moderate",
+        ("disoriented", "seems confused", "wandering in circles", "unsteady"),
+        ("dog", "cat", "bird"), ("insufficient_information",), severity_default="moderate",
     ),
     # ── Dermal ──
     SymptomConcept(
         "itching", "itching", "dermal",
-        ("itching", "scratching constantly", "very itchy", "scratching himself raw"), ("dog", "cat"),
-        ("flea_allergy_dermatitis", "skin_infection"), severity_default="mild",
+        ("itching", "scratching constantly", "very itchy", "scratching himself raw"),
+        ("dog", "cat", "bird"),
+        ("flea_allergy_dermatitis", "skin_infection", "avian_skin_condition"),
+        severity_default="mild",
     ),
     SymptomConcept(
         "hair_loss", "hair loss", "dermal",
@@ -362,40 +394,40 @@ SYMPTOM_CONCEPTS: tuple[SymptomConcept, ...] = (
     ),
     SymptomConcept(
         "rash", "rash", "dermal",
-        ("a rash", "red patches", "skin rash", "bumps on the skin"), ("dog", "cat"),
-        ("skin_infection",), severity_default="mild",
+        ("a rash", "red patches", "skin rash", "bumps on the skin"), ("dog", "cat", "bird"),
+        ("skin_infection", "avian_skin_condition"), severity_default="mild",
     ),
     SymptomConcept(
         "lump", "lump", "dermal",
-        ("a lump", "a bump under the skin", "swelling on the leg"), ("dog", "cat"),
-        ("skin_infection",), severity_default="moderate",
+        ("a lump", "a bump under the skin", "swelling on the leg"), ("dog", "cat", "bird"),
+        ("skin_infection", "avian_skin_condition"), severity_default="moderate",
     ),
     # ── Musculoskeletal ──
     SymptomConcept(
         "limping", "limping", "musculoskeletal",
-        ("limping", "walking with a limp", "favoring one leg"), ("dog", "cat"),
-        ("osteoarthritis", "fracture"), severity_default="moderate",
+        ("limping", "walking with a limp", "favoring one leg"), ("dog", "cat", "bird"),
+        ("osteoarthritis", "fracture", "avian_lameness"), severity_default="moderate",
     ),
     SymptomConcept(
         "stiffness", "stiffness", "musculoskeletal",
-        ("stiff", "stiff in the mornings", "slow to get up"), ("dog", "cat"),
-        ("osteoarthritis",), severity_default="mild",
+        ("stiff", "stiff in the mornings", "slow to get up"), ("dog", "cat", "bird"),
+        ("osteoarthritis", "avian_lameness"), severity_default="mild",
     ),
     # ── Ophthalmic ──
     SymptomConcept(
         "watery_eyes", "watery eyes", "ophthalmic",
-        ("watery eyes", "runny eyes", "discharge from the eye"), ("dog", "cat"),
-        ("conjunctivitis",), severity_default="mild",
+        ("watery eyes", "runny eyes", "discharge from the eye"), ("dog", "cat", "bird"),
+        ("conjunctivitis", "avian_eye_infection"), severity_default="mild",
     ),
     SymptomConcept(
         "squinting", "squinting", "ophthalmic",
-        ("squinting", "keeping the eye closed", "holding the eye shut"), ("dog", "cat"),
-        ("conjunctivitis",), severity_default="moderate",
+        ("squinting", "keeping the eye closed", "holding the eye shut"), ("dog", "cat", "bird"),
+        ("conjunctivitis", "avian_eye_infection"), severity_default="moderate",
     ),
     # ── General behaviour observations ──
     SymptomConcept(
         "hiding", "hiding", "general",
-        ("hiding", "hiding under the bed", "hiding away"), ("dog", "cat"),
+        ("hiding", "hiding under the bed", "hiding away"), ("dog", "cat", "bird"),
         ("insufficient_information",), severity_default="unknown",
     ),
     SymptomConcept(
@@ -405,25 +437,98 @@ SYMPTOM_CONCEPTS: tuple[SymptomConcept, ...] = (
     ),
     SymptomConcept(
         "restlessness", "restlessness", "general",
-        ("restless", "can't settle", "pacing"), ("dog", "cat"),
+        ("restless", "can't settle", "pacing"), ("dog", "cat", "bird"),
         ("insufficient_information",), severity_default="unknown",
     ),
     SymptomConcept(
         "vocalizing", "vocalizing", "general",
-        ("crying", "whining", "yelping", "yowling"), ("dog", "cat"),
-        ("insufficient_information",), severity_default="unknown",
+        ("crying", "whining", "yelping", "yowling", "screaming", "screaming constantly"),
+        ("dog", "cat", "bird"), ("insufficient_information",), severity_default="unknown",
     ),
     # Vague / ambiguous phrases used by the held-out low-information set
     # (guideline §4.4). Deliberately low-confidence: no confident concern label.
     SymptomConcept(
         "gi_upset", "stomach upset", "gastrointestinal",
-        ("upset stomach", "stomach issue", "tummy trouble", "sore stomach"), ("dog", "cat"),
-        ("insufficient_information",), severity_default="unknown",
+        ("upset stomach", "stomach issue", "tummy trouble", "sore stomach"),
+        ("dog", "cat", "bird"),
+        ("insufficient_information", "avian_gastrointestinal_disease"), severity_default="unknown",
     ),
     SymptomConcept(
         "vague_illness", "vague unwellness", "general",
         ("a bit off", "seems off", "not right", "something's wrong", "not herself", "not his usual self"),
-        ("dog", "cat"), ("insufficient_information",), severity_default="unknown",
+        ("dog", "cat", "bird"), ("insufficient_information",), severity_default="unknown",
+    ),
+    # ── Bird-specific concepts (scope amendment, 2026-12-11) ──
+    SymptomConcept(
+        "fluffed_feathers", "fluffed-up feathers", "dermal",
+        ("fluffed up", "fluffed feathers", "puffed up", "sitting fluffed up"),
+        ("bird",), ("avian_nutritional_deficiency", "avian_infectious_disease"),
+        severity_default="moderate",
+    ),
+    SymptomConcept(
+        "tail_bobbing", "tail bobbing", "respiratory",
+        ("tail bobbing", "tail bobs when breathing", "tail bobbing while breathing"),
+        ("bird",), ("avian_respiratory_disease",), severity_default="severe",
+    ),
+    SymptomConcept(
+        "rapid_breathing", "rapid breathing", "respiratory",
+        ("breathing fast", "rapid breathing", "breathing quickly", "breathing rapidly"),
+        ("bird",), ("avian_respiratory_disease",), severity_default="moderate",
+    ),
+    SymptomConcept(
+        "wheezing", "wheezing", "respiratory",
+        ("wheezing", "wheezy breathing", "squeaky breathing"),
+        ("bird",), ("avian_respiratory_disease",), severity_default="moderate",
+    ),
+    SymptomConcept(
+        "voice_change", "voice change", "respiratory",
+        ("voice change", "lost his voice", "sounds different when chirping", "squeaking when breathing"),
+        ("bird",), ("avian_respiratory_disease",), severity_default="mild",
+    ),
+    SymptomConcept(
+        "feather_loss", "feather loss", "dermal",
+        ("losing feathers", "feather loss", "feather plucking", "plucking feathers", "bald patches"),
+        ("bird",), ("psittacine_beak_and_feather_disease", "avian_behavioral_stress",
+                    "avian_nutritional_deficiency"), severity_default="mild",
+    ),
+    SymptomConcept(
+        "abnormal_droppings", "abnormal droppings", "gastrointestinal",
+        ("abnormal droppings", "watery droppings", "runny droppings", "discolored droppings",
+         "green droppings"),
+        ("bird",), ("avian_gastrointestinal_disease", "avian_infectious_disease"),
+        severity_default="moderate",
+    ),
+    SymptomConcept(
+        "regurgitation", "regurgitation", "gastrointestinal",
+        ("regurgitating", "regurgitation", "bringing up food", "food coming back up"),
+        ("bird",), ("crop_stasis", "avian_gastrointestinal_disease"), severity_default="moderate",
+    ),
+    SymptomConcept(
+        "crop_swelling", "crop swelling", "gastrointestinal",
+        ("swollen crop", "crop is full", "crop not emptying", "crop stasis"),
+        ("bird",), ("crop_stasis",), severity_default="moderate",
+    ),
+    SymptomConcept(
+        "egg_binding_signs", "egg binding", "reproductive",
+        ("egg binding", "straining to lay an egg", "can't lay an egg", "egg stuck"),
+        ("bird",), ("egg_binding",), severity_default="severe",
+    ),
+    SymptomConcept(
+        "beak_overgrowth", "beak overgrowth", "general",
+        ("overgrown beak", "beak is too long", "crooked beak"),
+        ("bird",), ("avian_nutritional_deficiency",), severity_default="mild",
+    ),
+    SymptomConcept(
+        "balance_problems", "balance problems", "neurologic",
+        ("off balance", "can't perch", "falling off the perch", "unsteady on the perch"),
+        ("bird",), ("avian_nutritional_deficiency", "avian_seizure_disorder"),
+        severity_default="moderate",
+    ),
+    SymptomConcept(
+        "sitting_at_bottom", "sitting at the bottom of the cage", "general",
+        ("sitting at the bottom of the cage", "on the bottom of the cage", "won't perch"),
+        ("bird",), ("avian_infectious_disease", "avian_nutritional_deficiency"),
+        severity_default="moderate",
     ),
 )
 

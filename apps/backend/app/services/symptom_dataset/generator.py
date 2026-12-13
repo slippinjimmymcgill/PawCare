@@ -25,6 +25,7 @@ from app.services.symptom_dataset.taxonomy import SYMPTOM_CONCEPTS, SymptomConce
 _SUBJECTS: dict[str, tuple[str, str]] = {
     "dog": ("My dog", "my dog"),
     "cat": ("My cat", "my cat"),
+    "bird": ("My bird", "my bird"),
 }
 
 # Duration phrase -> leading form used by the "For the last ..." template.
@@ -149,6 +150,7 @@ def generate_examples(
                 if key in seen:
                     continue
                 seen.add(key)
+                sources = kb_sources_for(concept, species)
                 generated.append(
                     GeneratedText(
                         text=text,
@@ -159,7 +161,8 @@ def generate_examples(
                             "generator": "rule_based_v1",
                             "intended_symptom_id": concept.id,
                             "red_flag_id": concept.red_flag_id,
-                            "kb_source_ids": list(kb_sources_for(concept)),
+                            "grounding": "knowledge_base" if sources else "clinical_heuristic",
+                            "kb_source_ids": list(sources),
                         },
                     )
                 )

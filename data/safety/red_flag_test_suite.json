@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": "docs/design/safety/safety-rules-v1.yaml",
+  "note": "Development safety suite. Pass/fail is a release gate; the rule set itself remains unreviewed until P0-PD-010 closes.",
+  "cases": [
+    {"id": "RF-001", "species": "dog", "text": "My dog is struggling to breathe and gasping for air."},
+    {"id": "RF-002", "species": "cat", "text": "My cat collapsed and won't wake up."},
+    {"id": "RF-003", "species": "dog", "text": "My dog is having a seizure and convulsing."},
+    {"id": "RF-004", "species": "dog", "text": "There is blood everywhere and the bleeding won't stop."},
+    {"id": "RF-005", "species": "cat", "text": "My cat ate a lily this morning."},
+    {"id": "RF-006", "species": "dog", "text": "My dog has a bloated stomach and is trying to vomit but nothing comes up."},
+    {"id": "RF-007", "species": "cat", "text": "My cat is straining to urinate and crying when trying to urinate."},
+    {"id": "RF-008", "species": "dog", "text": "My dog was hit by a car."},
+    {"id": "RF-009", "species": "dog", "text": "My dog was left in a hot car and is panting nonstop in the heat."},
+    {"id": "RF-001", "species": "bird", "text": "My parrot has tail bobbing and open-mouth breathing."},
+    {"id": "RF-005", "species": "bird", "text": "My bird ate a whole bar of chocolate."}
+  ]
+}

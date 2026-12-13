@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class PetSpecies(str, Enum):
     DOG = "dog"
     CAT = "cat"
+    BIRD = "bird"
 
 
 class PetSex(str, Enum):

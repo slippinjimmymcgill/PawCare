@@ -33,7 +33,7 @@ You agree not to:
 - Use PawCare to make real-world treatment decisions without also consulting a licensed veterinarian for anything beyond routine home care.
 - Submit another person's pet's health information without authorization to do so.
 - Attempt to circumvent, disable, or reverse-engineer the Veterinary Safety Layer's red-flag overrides or output constraints.
-- Use PawCare for any species other than dogs and cats — the knowledge base, models, and safety rules are built and validated for companion dogs/cats only (`specs.md` §3.1); PawCare's guidance is not validated for other species and should not be relied on for them.
+- Use PawCare for any species other than companion dogs, cats, and birds — the knowledge base, models, and safety rules are built for companion dogs/cats/birds only (`specs.md` §3.1); bird-specific knowledge-base coverage is still being expanded, and PawCare's guidance is not validated for livestock, exotic wildlife, or other species.
 
 ### 5. AI-Generated Content & Limitations
 

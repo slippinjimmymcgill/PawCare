@@ -1,4 +1,4 @@
-export type PetSpecies = "dog" | "cat";
+export type PetSpecies = "dog" | "cat" | "bird";
 export type PetSex = "male" | "female" | "unknown";
 
 export interface Pet {

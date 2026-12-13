@@ -23,9 +23,9 @@ import hashlib
 import json
 import uuid
 from collections import Counter
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterable
 
 from app.services.symptom_dataset.annotator import annotate_spans, derive_urgency
 from app.services.symptom_dataset.generator import generate_examples
@@ -34,6 +34,7 @@ from app.services.symptom_dataset.taxonomy import (
     CONDITION_BY_ID,
     DURATION_UNITS,
     SEVERITIES,
+    SPECIES,
     SYMPTOM_BY_ID,
     URGENCY_LEVELS,
     Example,
@@ -68,6 +69,13 @@ _HELDOUT_SEEDS: tuple[tuple[str, str, str], ...] = (
     ("My dog has watery eyes and is sneezing a lot.", "dog", "paraphrased"),
     ("My cat is hiding under the bed and not eating.", "cat", "paraphrased"),
     ("She seems a bit off today, maybe upset stomach.", "cat", "normalized"),
+    # Companion-bird cases (scope amendment, 2026-12-11): two urgent/emergency,
+    # one routine, one low-information, so bird support is exercised across levels.
+    ("My cockatiel is sitting fluffed up and won't eat.", "bird", "paraphrased"),
+    ("My parrot has tail bobbing and open-mouth breathing.", "bird", "paraphrased"),
+    ("My budgie is straining to lay an egg and is fluffed up.", "bird", "paraphrased"),
+    ("My bird has watery droppings and is fluffed up.", "bird", "paraphrased"),
+    ("My bird seems a bit off today.", "bird", "normalized"),
 )
 
 
@@ -159,6 +167,7 @@ def build_dataset(
                 "generator": generated.provenance.get("generator", "rule_based_v1"),
                 "intended_symptom_id": generated.intended_symptom_id,
                 "template_id": generated.template_id,
+                "grounding": generated.provenance.get("grounding", "clinical_heuristic"),
                 "kb_source_ids": generated.provenance.get("kb_source_ids", []),
             },
         )
@@ -280,6 +289,8 @@ def write_artifacts(examples: Iterable[Example], out_dir: str | Path = DEFAULT_O
         },
         "taxonomy": {
             "symptom_concepts": len(SYMPTOM_BY_ID),
+            "condition_concepts": len(CONDITION_BY_ID),
+            "species": list(SPECIES),
             "urgency_levels": list(URGENCY_LEVELS),
             "body_systems": list(BODY_SYSTEMS),
         },

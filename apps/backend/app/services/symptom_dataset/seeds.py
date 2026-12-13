@@ -20,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from app.services.symptom_dataset.taxonomy import (
+    CONDITION_BY_ID,
     RED_FLAG_BY_ID,
     SYMPTOM_CONCEPTS,
     SymptomConcept,
@@ -44,6 +45,7 @@ RF_SOURCE_MAP: dict[str, tuple[str, ...]] = {
 class SeedRelationship:
     symptom_id: str
     condition_id: str
+    species: str
     urgency_hint: str | None
     red_flag_id: str | None
     kb_source_ids: tuple[str, ...]
@@ -51,37 +53,52 @@ class SeedRelationship:
 
 
 def build_seed_relationships() -> tuple[SeedRelationship, ...]:
-    """Expand the taxonomy into (symptom, condition, urgency) seed triples."""
+    """Expand the taxonomy into species-aware (symptom, condition, urgency) triples."""
     relationships: list[SeedRelationship] = []
     for concept in SYMPTOM_CONCEPTS:
         for condition_id in concept.concern_tags:
-            if concept.is_red_flag:
-                urgency = "emergency"
-                sources = RF_SOURCE_MAP.get(concept.red_flag_id or "", ())
-                grounding = "knowledge_base"
-            else:
-                urgency = None
-                sources = ()
-                grounding = "clinical_heuristic"
-            relationships.append(
-                SeedRelationship(
-                    symptom_id=concept.id,
-                    condition_id=condition_id,
-                    urgency_hint=urgency,
-                    red_flag_id=concept.red_flag_id,
-                    kb_source_ids=sources,
-                    grounding=grounding,
+            condition = CONDITION_BY_ID[condition_id]
+            for species in concept.species:
+                if species not in condition.species:
+                    continue
+                if concept.is_red_flag:
+                    urgency = "emergency"
+                    sources = (
+                        RF_SOURCE_MAP.get(concept.red_flag_id or "", ())
+                        if species in ("dog", "cat")
+                        else ()
+                    )
+                    grounding = "knowledge_base" if sources else "clinical_heuristic"
+                else:
+                    urgency = None
+                    sources = ()
+                    grounding = "clinical_heuristic"
+                relationships.append(
+                    SeedRelationship(
+                        symptom_id=concept.id,
+                        condition_id=condition_id,
+                        species=species,
+                        urgency_hint=urgency,
+                        red_flag_id=concept.red_flag_id,
+                        kb_source_ids=sources,
+                        grounding=grounding,
+                    )
                 )
-            )
     return tuple(relationships)
 
 
 SEED_RELATIONSHIPS: tuple[SeedRelationship, ...] = build_seed_relationships()
 
 
-def kb_sources_for(concept: SymptomConcept) -> tuple[str, ...]:
-    """Cleared KB source ids grounding a symptom concept (empty if heuristic)."""
+def kb_sources_for(concept: SymptomConcept, species: str | None = None) -> tuple[str, ...]:
+    """Cleared KB source ids grounding a symptom concept for a species.
+
+    Batch-1 sources cover dogs and cats only; bird red-flag relationships are
+    deliberately marked as clinical heuristics until avian sources are licensed.
+    """
     if not concept.red_flag_id:
+        return ()
+    if species is not None and species not in ("dog", "cat"):
         return ()
     return RF_SOURCE_MAP.get(concept.red_flag_id, ())
 
