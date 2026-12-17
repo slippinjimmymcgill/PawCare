@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState, use } from "react";
+import { Suspense, useEffect, useSyncExternalStore, useState, use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -26,6 +26,105 @@ import { MedicationFormModal } from "@/components/medication-form-modal";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+}
+
+async function fetchAllData(
+  petId: string,
+  token: string,
+): Promise<[Pet, HealthRecord[], Vaccination[], Medication[]]> {
+  return Promise.all([
+    apiGet<Pet>(`/api/v1/pets/${petId}`, token),
+    apiGet<HealthRecord[]>(`/api/v1/records/pets/${petId}/health-records`, token),
+    apiGet<Vaccination[]>(`/api/v1/records/pets/${petId}/vaccinations`, token),
+    apiGet<Medication[]>(`/api/v1/records/pets/${petId}/medications`, token),
+  ]);
+}
+
+interface RecordsState {
+  pet: Pet | null;
+  healthRecords: HealthRecord[];
+  vaccinations: Vaccination[];
+  medications: Medication[];
+  loading: boolean;
+  error: string | null;
+}
+
+type RecordsPatch =
+  | Partial<RecordsState>
+  | ((current: RecordsState) => Partial<RecordsState>);
+
+interface RecordsStore {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => RecordsState;
+  getServerSnapshot: () => RecordsState;
+  load: () => void;
+  update: (patch: RecordsPatch) => void;
+}
+
+const recordsStores = new Map<string, RecordsStore>();
+
+// DEF-05: the health-records view is an external store, not effect-derived
+// state. `useSyncExternalStore` subscribes to it during render, so no setState
+// call is needed in an effect (and stale pet changes are ignored by generation).
+function getRecordsStore(petId: string): RecordsStore {
+  const existing = recordsStores.get(petId);
+  if (existing) return existing;
+
+  let state: RecordsState = {
+    pet: null,
+    healthRecords: [],
+    vaccinations: [],
+    medications: [],
+    loading: true,
+    error: null,
+  };
+  const listeners = new Set<() => void>();
+  let generation = 0;
+
+  const update = (patch: RecordsPatch) => {
+    const partial = typeof patch === "function" ? patch(state) : patch;
+    state = { ...state, ...partial };
+    listeners.forEach((listener) => listener());
+  };
+
+  const load = () => {
+    const token = getStoredToken();
+    if (!token) {
+      update({ loading: false, error: "Please log in to view health records." });
+      return;
+    }
+    const current = ++generation;
+    update({ loading: true, error: null });
+    void fetchAllData(petId, token)
+      .then(([petData, records, vaccinations, medications]) => {
+        if (current !== generation) return;
+        update({ pet: petData, healthRecords: records, vaccinations, medications, loading: false });
+      })
+      .catch((err: unknown) => {
+        if (current !== generation) return;
+        update({
+          loading: false,
+          error: err instanceof Error ? err.message : "Failed to load health records.",
+        });
+      });
+  };
+
+  const store: RecordsStore = {
+    subscribe(listener) {
+      listeners.add(listener);
+      if (listeners.size === 1) load();
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot: () => state,
+    getServerSnapshot: () => state,
+    load,
+    update,
+  };
+
+  recordsStores.set(petId, store);
+  return store;
 }
 
 function fmtDate(iso: string | null | undefined) {
@@ -103,12 +202,13 @@ function RecordsContent({ params }: PageProps) {
   const petId = resolvedParams.id;
   const router = useRouter();
 
-  const [pet, setPet] = useState<Pet | null>(null);
-  const [healthRecords, setHealthRecords] = useState<HealthRecord[]>([]);
-  const [vaccinations, setVaccinations] = useState<Vaccination[]>([]);
-  const [medications, setMedications] = useState<Medication[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const store = getRecordsStore(petId);
+  const state = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot,
+  );
+  const { pet, healthRecords, vaccinations, medications, loading, error } = state;
   const [toast, setToast] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>("timeline");
 
@@ -122,30 +222,13 @@ function RecordsContent({ params }: PageProps) {
 
   const token = typeof window !== "undefined" ? getStoredToken() : null;
 
-  const loadAll = useCallback(async () => {
-    const storedToken = getStoredToken();
-    if (!storedToken) { router.push("/login"); return; }
-    setLoading(true);
-    setError(null);
-    try {
-      const [petData, recData, vaxData, medData] = await Promise.all([
-        apiGet<Pet>(`/api/v1/pets/${petId}`, storedToken),
-        apiGet<HealthRecord[]>(`/api/v1/records/pets/${petId}/health-records`, storedToken),
-        apiGet<Vaccination[]>(`/api/v1/records/pets/${petId}/vaccinations`, storedToken),
-        apiGet<Medication[]>(`/api/v1/records/pets/${petId}/medications`, storedToken),
-      ]);
-      setPet(petData);
-      setHealthRecords(recData);
-      setVaccinations(vaxData);
-      setMedications(medData);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to load health records.");
-    } finally {
-      setLoading(false);
-    }
-  }, [petId, router]);
+  useEffect(() => {
+    if (!getStoredToken()) router.push("/login");
+  }, [router]);
 
-  useEffect(() => { loadAll(); }, [loadAll]);
+  function loadAll() {
+    store.load();
+  }
 
   async function handleSaveRecord(payload: HealthRecordPayload) {
     const storedToken = getStoredToken();
@@ -156,7 +239,9 @@ function RecordsContent({ params }: PageProps) {
         payload as unknown as Record<string, unknown>,
         storedToken
       );
-      setHealthRecords((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+      store.update((current) => ({
+        healthRecords: current.healthRecords.map((r) => (r.id === updated.id ? updated : r)),
+      }));
       setToast("Health record updated.");
     } else {
       const created = await apiPost<HealthRecord>(
@@ -164,7 +249,7 @@ function RecordsContent({ params }: PageProps) {
         payload as unknown as Record<string, unknown>,
         storedToken
       );
-      setHealthRecords((prev) => [created, ...prev]);
+      store.update((current) => ({ healthRecords: [created, ...current.healthRecords] }));
       setToast("Health record added.");
     }
     setEditingRecord(null);
@@ -177,7 +262,9 @@ function RecordsContent({ params }: PageProps) {
     setDeletingId(id);
     try {
       await apiDelete(`/api/v1/records/pets/${petId}/health-records/${id}`, storedToken);
-      setHealthRecords((prev) => prev.filter((r) => r.id !== id));
+      store.update((current) => ({
+        healthRecords: current.healthRecords.filter((r) => r.id !== id),
+      }));
       setToast("Record deleted.");
     } catch { setToast("Failed to delete record."); }
     finally { setDeletingId(null); }
@@ -192,7 +279,9 @@ function RecordsContent({ params }: PageProps) {
         payload as unknown as Record<string, unknown>,
         storedToken
       );
-      setVaccinations((prev) => prev.map((v) => (v.id === updated.id ? updated : v)));
+      store.update((current) => ({
+        vaccinations: current.vaccinations.map((v) => (v.id === updated.id ? updated : v)),
+      }));
       setToast("Vaccination updated.");
     } else {
       const created = await apiPost<Vaccination>(
@@ -200,7 +289,7 @@ function RecordsContent({ params }: PageProps) {
         payload as unknown as Record<string, unknown>,
         storedToken
       );
-      setVaccinations((prev) => [created, ...prev]);
+      store.update((current) => ({ vaccinations: [created, ...current.vaccinations] }));
       setToast("Vaccination logged.");
     }
     setEditingVax(null);
@@ -213,7 +302,9 @@ function RecordsContent({ params }: PageProps) {
     setDeletingId(id);
     try {
       await apiDelete(`/api/v1/records/pets/${petId}/vaccinations/${id}`, storedToken);
-      setVaccinations((prev) => prev.filter((v) => v.id !== id));
+      store.update((current) => ({
+        vaccinations: current.vaccinations.filter((v) => v.id !== id),
+      }));
       setToast("Vaccination record deleted.");
     } catch { setToast("Failed to delete vaccination."); }
     finally { setDeletingId(null); }
@@ -228,7 +319,9 @@ function RecordsContent({ params }: PageProps) {
         payload as unknown as Record<string, unknown>,
         storedToken
       );
-      setMedications((prev) => prev.map((m) => (m.id === updated.id ? updated : m)));
+      store.update((current) => ({
+        medications: current.medications.map((m) => (m.id === updated.id ? updated : m)),
+      }));
       setToast("Medication updated.");
     } else {
       const created = await apiPost<Medication>(
@@ -236,7 +329,7 @@ function RecordsContent({ params }: PageProps) {
         payload as unknown as Record<string, unknown>,
         storedToken
       );
-      setMedications((prev) => [created, ...prev]);
+      store.update((current) => ({ medications: [created, ...current.medications] }));
       setToast("Medication added.");
     }
     setEditingMed(null);
@@ -249,7 +342,9 @@ function RecordsContent({ params }: PageProps) {
     setDeletingId(id);
     try {
       await apiDelete(`/api/v1/records/pets/${petId}/medications/${id}`, storedToken);
-      setMedications((prev) => prev.filter((m) => m.id !== id));
+      store.update((current) => ({
+        medications: current.medications.filter((m) => m.id !== id),
+      }));
       setToast("Medication deleted.");
     } catch { setToast("Failed to delete medication."); }
     finally { setDeletingId(null); }

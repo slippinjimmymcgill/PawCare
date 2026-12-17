@@ -3,7 +3,7 @@ PawCare — Dashboard aggregation service. Trace: FR-10.
 
 Composes the read-only dashboard views from the data other modules own:
 health records (weight trend + record summary), vaccinations and medications
-(reminders), and — once it exists (P2-BE-001) — symptom assessments.
+(reminders), and saved symptom assessments (past-assessments widget).
 
 The reminder/urgency rules here deliberately mirror the client-side logic that
 shipped with `P1-FE-005` (`apps/frontend/lib/dashboard.ts`) so switching the
@@ -24,9 +24,11 @@ from sqlalchemy.orm import Session
 from app.models.health_record import HealthRecord, HealthRecordType
 from app.models.medication import Medication
 from app.models.pet import Pet
+from app.models.symptom_assessment import SymptomAssessment
 from app.models.user import User
 from app.models.vaccination import Vaccination
 from app.schemas.dashboard import (
+    DashboardAssessment,
     DashboardOverview,
     DashboardRecordSummary,
     DashboardReminder,
@@ -139,6 +141,42 @@ def _build_reminders(
     return reminders
 
 
+def _assessment_summary(assessment: SymptomAssessment) -> str:
+    concerns = assessment.predicted_concerns or []
+    label = concerns[0].get("label") if concerns else None
+    text = (assessment.input_text or "").strip()
+    if label and text:
+        snippet = text if len(text) <= 80 else f"{text[:79]}…"
+        return f"{label}: {snippet}"
+    return label or snippet_text(text) or "Symptom check"
+
+
+def snippet_text(text: str, limit: int = 80) -> str:
+    """Short, single-line preview for a dashboard list row."""
+    collapsed = " ".join(text.split())
+    return collapsed if len(collapsed) <= limit else f"{collapsed[: limit - 1]}…"
+
+
+def _build_assessments(db: Session, pet_id: str) -> list[DashboardAssessment]:
+    records = list(
+        db.scalars(
+            select(SymptomAssessment)
+            .where(SymptomAssessment.pet_id == pet_id)
+            .order_by(SymptomAssessment.created_at.desc(), SymptomAssessment.id.desc())
+            .limit(6)
+        ).all()
+    )
+    return [
+        DashboardAssessment(
+            id=record.id,
+            date=record.created_at.date(),
+            summary=_assessment_summary(record),
+            urgency=record.urgency.value if hasattr(record.urgency, "value") else str(record.urgency),
+        )
+        for record in records
+    ]
+
+
 def build_dashboard_summary(db: Session, pet: Pet) -> DashboardSummary:
     records = list(
         db.scalars(select(HealthRecord).where(HealthRecord.pet_id == pet.id)).all()
@@ -161,7 +199,7 @@ def build_dashboard_summary(db: Session, pet: Pet) -> DashboardSummary:
         generated_at=dt.datetime.now(UTC),
         weight_trend=_build_weight_trend(pet, records),
         reminders=_build_reminders(vaccinations, medications, today),
-        assessments=[],
+        assessments=_build_assessments(db, pet.id),
         record_summary=DashboardRecordSummary(
             total=len(records),
             visits=sum(1 for record in records if record.type == HealthRecordType.VISIT),

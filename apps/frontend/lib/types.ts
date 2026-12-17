@@ -163,3 +163,99 @@ export interface DashboardOverview {
   active_medications: number;
   total_records: number;
 }
+
+// Symptom assessment (MVS-3)
+export type UrgencyLevel = "home_care" | "routine" | "urgent" | "emergency";
+
+export interface AssessmentDurationPayload {
+  value: number;
+  unit: "hours" | "days" | "weeks";
+}
+
+export interface StructuredInputsPayload {
+  duration?: AssessmentDurationPayload;
+  severity?: "mild" | "moderate" | "severe" | "unknown";
+  appetite?: "no_appetite" | "reduced_appetite";
+  behavior?: "lethargic" | "weak" | "restless" | "panting" | "hiding" | "vocalizing";
+}
+
+export interface AssessmentCreatePayload {
+  pet_id: string;
+  text: string;
+  structured?: StructuredInputsPayload;
+}
+
+export interface AssessmentConcern {
+  condition_id: string;
+  label: string;
+  body_system: string;
+  rank: number;
+  confidence: number;
+  score: number | null;
+  supporting_symptoms: string[];
+}
+
+export interface AssessmentSource {
+  n: number;
+  title: string;
+  author: string | null;
+  license: string;
+  citation: string;
+  url: string;
+  text: string;
+  score: number | null;
+}
+
+export interface AssessmentResult {
+  id: string;
+  pet_id: string;
+  saved: boolean;
+  created_at: string | null;
+  input_text: string;
+  urgency: UrgencyLevel;
+  basis: string;
+  model_urgency: string;
+  confidence: number;
+  concerns: AssessmentConcern[];
+  red_flag_ids: string[];
+  uncertainty: boolean;
+  uncertainty_statement: string | null;
+  disclaimers: string[];
+  when_to_see_vet: string;
+  rule_set_version: string;
+  sources: AssessmentSource[];
+  notice: string | null;
+  extracted_symptoms: Record<string, unknown>[];
+  structured_inputs: Record<string, unknown> | null;
+}
+
+// Retrieval-only assistant (MVS-4)
+export interface AssistantSource {
+  n: number;
+  title: string;
+  author: string | null;
+  license: string;
+  citation: string;
+  url: string;
+  text: string;
+  species_applicability: string[];
+  score: number | null;
+}
+
+export interface AssistantMessagePayload {
+  pet_id: string;
+  question: string;
+  simulated_failure?: "timeout" | "rate_limit" | "server_error" | null;
+}
+
+export interface AssistantMessageResponse {
+  message_id: string;
+  pet_id: string;
+  session_id: string;
+  mode: "retrieval_only";
+  answer: string;
+  sources: AssistantSource[];
+  disclaimers: string[];
+  notice: string | null;
+  elapsed_ms: number;
+}

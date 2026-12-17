@@ -14,6 +14,7 @@ from app.db.base import Base
 if TYPE_CHECKING:
     from app.models.health_record import HealthRecord
     from app.models.medication import Medication
+    from app.models.symptom_assessment import SymptomAssessment
     from app.models.user import User
     from app.models.vaccination import Vaccination
 
@@ -72,6 +73,7 @@ class Pet(Base):
     health_records: Mapped[list[HealthRecord]] = relationship(back_populates="pet", cascade="all, delete-orphan")
     vaccinations: Mapped[list[Vaccination]] = relationship(back_populates="pet", cascade="all, delete-orphan")
     medications: Mapped[list[Medication]] = relationship(back_populates="pet", cascade="all, delete-orphan")
+    assessments: Mapped[list[SymptomAssessment]] = relationship(back_populates="pet", cascade="all, delete-orphan")
 
     @property
     def is_archived(self) -> bool:

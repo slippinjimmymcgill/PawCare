@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
-import { clearAuthToken, getStoredToken } from "@/lib/api";
+import { clearAuthToken, getStoredToken, subscribeToAuthToken } from "@/lib/api";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
@@ -15,7 +16,11 @@ const navItems = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const token = getStoredToken();
+  const token = useSyncExternalStore(
+    subscribeToAuthToken,
+    getStoredToken,
+    () => null,
+  );
 
   function handleLogout() {
     clearAuthToken();

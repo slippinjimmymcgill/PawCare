@@ -27,7 +27,7 @@ export default function RegisterPage() {
 
     try {
       const response = await apiPost<{ access_token?: string; user?: { email?: string } }>(
-        "/auth/register",
+        "/api/v1/auth/register",
         { name, email, password },
       );
 

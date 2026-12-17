@@ -12,6 +12,7 @@ import type {
   DashboardWeightPoint,
   Pet,
 } from "@/lib/types";
+import { UrgencyBadge } from "@/components/urgency-badge";
 
 function fmtDate(iso: string | null | undefined): string {
   if (!iso) return "—";
@@ -622,9 +623,7 @@ export default function DashboardPage() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs text-slate-500">{fmtDate(assessment.date)}</span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
-                            {assessment.urgency}
-                          </span>
+                          <UrgencyBadge urgency={assessment.urgency} />
                         </div>
                         <p className="mt-1.5 text-sm text-slate-700">{assessment.summary}</p>
                       </li>

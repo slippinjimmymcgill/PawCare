@@ -18,7 +18,7 @@ export default function ForgotPasswordPage() {
 
     try {
       const response = await apiPost<{ status?: string; message?: string }>(
-        "/auth/password-reset/request",
+        "/api/v1/auth/password-reset/request",
         { email },
       );
 

@@ -2,6 +2,8 @@ const defaultBaseUrl = "http://localhost:8000";
 
 export const AUTH_TOKEN_KEY = "pawcare_access_token";
 
+const authTokenListeners = new Set<() => void>();
+
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || defaultBaseUrl;
 
@@ -16,13 +18,32 @@ export function getStoredToken(): string | null {
 export function storeAuthToken(token: string) {
   if (typeof window !== "undefined") {
     window.localStorage.setItem(AUTH_TOKEN_KEY, token);
+    authTokenListeners.forEach((listener) => listener());
   }
 }
 
 export function clearAuthToken() {
   if (typeof window !== "undefined") {
     window.localStorage.removeItem(AUTH_TOKEN_KEY);
+    authTokenListeners.forEach((listener) => listener());
   }
+}
+
+export function subscribeToAuthToken(listener: () => void): () => void {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  authTokenListeners.add(listener);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === AUTH_TOKEN_KEY) listener();
+  };
+  window.addEventListener("storage", handleStorage);
+
+  return () => {
+    authTokenListeners.delete(listener);
+    window.removeEventListener("storage", handleStorage);
+  };
 }
 
 export async function apiRequest<T>(

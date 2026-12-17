@@ -45,10 +45,10 @@ class DashboardReminder(BaseModel):
 
 
 class DashboardAssessment(BaseModel):
-    """Placeholder until symptom assessments are persisted (P2-BE-001).
+    """One saved symptom assessment in the dashboard's past-assessments widget.
 
-    The field exists now so the response shape is stable; the aggregator
-    returns an empty list until there is a table to read from.
+    ``urgency`` is surfaced verbatim so the client can render a text-and-icon
+    badge (NFR-TRA-01) rather than relying on colour alone.
     """
 
     id: str

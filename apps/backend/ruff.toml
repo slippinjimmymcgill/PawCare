@@ -1,0 +1,2 @@
+[lint.per-file-ignores]
+"scripts/verification_probes.py" = ["E401", "E402", "E701", "E702", "E741", "F401"]

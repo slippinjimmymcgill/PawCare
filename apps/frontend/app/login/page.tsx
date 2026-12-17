@@ -19,7 +19,7 @@ export default function LoginPage() {
 
     try {
       const response = await apiPost<{ access_token?: string; token_type?: string }>(
-        "/auth/login",
+        "/api/v1/auth/login",
         { email, password },
       );
 
