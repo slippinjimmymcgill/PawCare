@@ -13,6 +13,7 @@ import type {
   Pet,
 } from "@/lib/types";
 import { UrgencyBadge } from "@/components/urgency-badge";
+import { getSpeciesDisplay } from "@/lib/pet-utils";
 
 function fmtDate(iso: string | null | undefined): string {
   if (!iso) return "—";
@@ -41,7 +42,7 @@ function WidgetCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="flex h-full flex-col rounded-[1.4rem] border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/[0.025] sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-bold tracking-tight text-slate-900">{title}</h2>
@@ -239,7 +240,7 @@ function DashboardSkeleton() {
       <div className="h-10 w-64 rounded-2xl bg-slate-200" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-24 rounded-2xl bg-slate-200" />
+          <div key={i} className="h-28 rounded-2xl bg-slate-200" />
         ))}
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
@@ -449,47 +450,100 @@ export default function DashboardPage() {
 
   const recordSummary = summary?.record_summary;
   const statCards = [
-    { label: "Pets", value: `${overview?.pet_count ?? pets.length}` },
+    { label: "Pets in your care", value: `${overview?.pet_count ?? pets.length}`, icon: "🐾", tone: "bg-teal-50 text-teal-700" },
     {
       label: "Upcoming reminders",
       value: `${overview?.upcoming_reminders ?? summary?.reminders.length ?? 0}`,
+      icon: "◷",
+      tone: "bg-amber-50 text-amber-700",
     },
     {
       label: "Active medications",
       value: `${overview?.active_medications ?? recordSummary?.active_medications ?? 0}`,
+      icon: "✚",
+      tone: "bg-violet-50/50 text-violet-700",
     },
-    { label: "Health records", value: `${overview?.total_records ?? recordSummary?.total ?? 0}` },
+    { label: "Health records", value: `${overview?.total_records ?? recordSummary?.total ?? 0}`, icon: "▤", tone: "bg-cyan-50 text-cyan-700" },
   ];
 
   return (
-    <div id="dashboard-page" className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-cyan-600">Overview</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Weight trends, reminders, assessments, and record summaries for your pets.
-          </p>
-        </div>
+    <div id="dashboard-page" className="space-y-6 sm:space-y-7">
+      <section className="overflow-hidden rounded-[1.6rem] border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.025]">
+        <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:p-8">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.13em] text-teal-800">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
+              Your care, organized
+            </p>
+            <h1 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              A healthier routine starts with{" "}
+              <span className="text-teal-700">{selectedPet?.name ?? "the little things"}.</span>
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-[15px]">
+              Keep {selectedPet?.name ?? "your companion"}’s health details close, spot what needs
+              attention, and get clear next steps when questions come up.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {selectedPet ? (
+                <>
+                  <Link
+                    href={`/pets/${selectedPet.id}/assess`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
+                  >
+                    <span aria-hidden="true">✚</span> Check symptoms
+                  </Link>
+                  <Link
+                    href={`/pets/${selectedPet.id}/chat`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-violet-200 hover:bg-violet-50/50 hover:text-violet-800"
+                  >
+                    <span aria-hidden="true">✦</span> Ask the assistant
+                  </Link>
+                </>
+              ) : null}
+            </div>
+          </div>
 
-        {pets.length > 1 ? (
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            Pet
-            <select
-              id="pet-selector"
-              value={selectedPetId ?? ""}
-              onChange={(event) => setSelectedPetId(event.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-xs focus:border-cyan-500 focus:outline-none"
-            >
-              {pets.map((pet) => (
-                <option key={pet.id} value={pet.id}>
-                  {pet.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-      </div>
+          {selectedPet ? (
+            <div className="flex min-w-0 items-center gap-4 rounded-2xl border border-teal-100 bg-teal-50/70 p-4 sm:p-5">
+              {(() => {
+                const species = getSpeciesDisplay(selectedPet.species);
+                return (
+                  <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl ${species.iconClass}`}>
+                    {species.emoji}
+                  </span>
+                );
+              })()}
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-800/70">
+                  Your companion
+                </p>
+                <p className="mt-1 truncate text-xl font-bold tracking-tight text-slate-900">
+                  {selectedPet.name}
+                </p>
+                <p className="mt-0.5 truncate text-xs text-slate-600">
+                  {selectedPet.breed || `${selectedPet.species} profile`}
+                </p>
+              </div>
+              {pets.length > 1 ? (
+                <label className="sr-only" htmlFor="pet-selector">Choose a pet</label>
+              ) : null}
+              {pets.length > 1 ? (
+                <select
+                  id="pet-selector"
+                  value={selectedPetId ?? ""}
+                  onChange={(event) => setSelectedPetId(event.target.value)}
+                  aria-label="Choose a pet"
+                  className="max-w-28 rounded-lg border border-teal-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                >
+                  {pets.map((pet) => (
+                    <option key={pet.id} value={pet.id}>{pet.name}</option>
+                  ))}
+                </select>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </section>
 
       {error ? (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
@@ -499,9 +553,14 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statCards.map((card) => (
-          <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="text-sm text-slate-500">{card.label}</div>
-            <div className="mt-3 text-3xl font-bold text-slate-900">{card.value}</div>
+          <div key={card.label} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm shadow-slate-900/[0.02] sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="text-xs font-medium text-slate-500 sm:text-sm">{card.label}</div>
+              <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-lg ${card.tone}`}>
+                {card.icon}
+              </span>
+            </div>
+            <div className="mt-3 text-3xl font-bold tracking-tight text-slate-900">{card.value}</div>
           </div>
         ))}
       </div>

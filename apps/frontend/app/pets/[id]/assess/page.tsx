@@ -13,7 +13,7 @@ interface PageProps {
 
 function AssessSkeleton() {
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div className="h-24 animate-pulse rounded-3xl bg-slate-200" />
       <div className="h-64 animate-pulse rounded-3xl bg-slate-100" />
     </div>
@@ -50,7 +50,7 @@ function PetAssessContent({ params }: PageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+    <section className="mx-auto max-w-5xl space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-700">
@@ -101,7 +101,7 @@ function PetAssessContent({ params }: PageProps) {
           </p>
         </section>
       )}
-    </main>
+    </section>
   );
 }
 
